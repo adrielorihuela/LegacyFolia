@@ -61,9 +61,11 @@ A patch that small only conflicts if upstream edits the exact lines around it.
 
 | Patch set | Folia's own | LegacyFolia's |
 |---|---|---|
-| `folia-server/minecraft-patches/features` (Minecraft's code) | 0001–0014 | 0015–0062 |
-| `folia-server/paper-patches/features` (Paper's server code) | 0001–0007 | 0008–0014 |
+| `folia-server/minecraft-patches/features` (Minecraft's code) | 0001–0011 | 0015–0062 |
+| `folia-server/paper-patches/features` (Paper's server code) | 0001–0006 | 0008–0014 |
 | `folia-api/paper-patches/features` (the API) | 0001–0004 | none |
+
+Our numbers start where Folia's used to end and leave a gap (minecraft 0012–0014, paper 0007) since upstream dropped its Paper map patches; the gap is harmless, but the next `rebuildAllServerPatches` renumbers ours without it.
 
 The fork has no file patches, only feature patches. Folia's patches should stay byte-identical to
 upstream's after a merge; only ours should change.

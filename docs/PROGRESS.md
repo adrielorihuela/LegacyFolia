@@ -3,9 +3,9 @@
 Este documento existe para que el trabajo pueda retomarse exactamente donde quedó, por una persona
 o por otra sesión, sin depender de la memoria de nadie. Se actualiza al cerrar cada fase.
 
-**Última actualización:** 2026-11-19 · **Último tag de fase:** `v0.19.0` · **Prerelease de prueba:**
-`v1.0.0-rc.3` (publicada como prerelease; las anteriores, `v1.0.0-rc.2` y `v1.0.0-rc.1`, también) · **Base:** Folia `ver/26.3.x` en `eca40f9` (merge `02214b9`), Minecraft
-26.3, Paper `5184e9c0`, Java 25.
+**Última actualización:** 2026-12-05 · **Último tag de fase:** `v0.19.0` · **Prerelease de prueba:**
+`v1.0.0-rc.3` (publicada como prerelease; las anteriores, `v1.0.0-rc.2` y `v1.0.0-rc.1`, también) · **Base:** Folia `ver/26.3.x` en `4e39ccd` (merge `aa18ee3`), Minecraft
+26.3, Paper `98df9e02`, Java 25.
 
 ---
 
@@ -74,7 +74,7 @@ fork, una sola rama `main`). Los requisitos originales, en el orden en que llega
 
 **Estado del código hoy** (comprobado leyendo el árbol, no los documentos):
 - Parches propios: minecraft 0015–0062 (48) y paper 0008–0014 (7), encima de los de Folia (minecraft
-  0001–0014 y paper 0001–0007, idénticos a upstream). El mapa por número está en `.claude/rules/patches.md`.
+  0001–0011 y paper 0001–0006, idénticos a upstream). El mapa por número está en `.claude/rules/patches.md`.
 - Catálogo (`legacyfolia/catalog.tsv`): **595 claves**; 304 admiten override por mundo, 19 las
   reescribe el servidor en caliente (`mutable`), 3 son secretos y 515 tienen origen heredado
   (Paper global 89, Paper por mundo 183, Spigot 35, Spigot por mundo 105, Bukkit 30, `commands.yml`
@@ -494,10 +494,24 @@ del fork. Lo que nos tocó:
   de Paper. `.gitattributes` fija `*.java` y `*.kts` en LF (la regla de fin de línea de upstream
   falla con CRLF).
 
+**Actualización de 2026-12-05 (Paper `98df9e02`).** Merge `aa18ee3` de `ver/26.3.x` hasta `4e39ccd`
+(5 commits: cuatro "Update Paper" y `b5c7808`): Paper pasa de `5184e9c0` a `98df9e02`. `projectVersion`
+sigue en `1.0.0-rc.3`. Lo que nos tocó:
+- **Numeración:** Paper integró el PR del mapa, así que upstream quita 3 parches de minecraft y 1 de
+  Paper: los suyos quedan en minecraft 0001–0011 y Paper 0001–0006. Los nuestros no se renumeran
+  (minecraft 0015–0062, Paper 0008–0014) y dejan un hueco (minecraft 0012–0014, Paper 0007) que no
+  afecta a nada; el próximo `rebuildAllServerPatches` los renumeraría sin hueco.
+- **Conflictos de merge:** `gradle.properties` (`paperRef` de upstream, nuestro `projectVersion`) y
+  `build.gradle.kts.patch`: leafpile 1.3.3, `asm-commons` 9.11.1 y el hunk de nuestra línea de
+  night-config movido de línea 135 a 142.
+- **Parches:** todos aplican sin cambios; no hizo falta `rebuildAllServerPatches`.
+- **Upstream:** `b5c7808` usa `Locale.ROOT` en los números de TPS y del profiler, dentro de parches
+  de Folia; nuestro código no formatea esos números, no hay efecto sobre el fork.
+
 ## 8. Diferencias con Folia y Paper
 
 LegacyFolia mantiene el modelo de hilos por regiones de Folia sin tocarlo; los parches de Folia
-(minecraft 0001–0014, paper 0001–0007) son los de upstream. Lo que cambia para quien lo usa:
+(minecraft 0001–0011, paper 0001–0006) son los de upstream. Lo que cambia para quien lo usa:
 - **Archivos:** no hay `bukkit.yml`, `spigot.yml`, `commands.yml`, `paper-global.yml`,
   `paper-world-defaults.yml`, `paper-world.yml` ni `eula.txt`. Los ocho TOML de `config/` son la
   fuente, y los objetos que leen los plugins (`YamlConfiguration` de Bukkit y Spigot, nodos de

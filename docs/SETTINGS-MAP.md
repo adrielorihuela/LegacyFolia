@@ -12,7 +12,7 @@ en que el servidor lee cada cosa y lo que se dejó fuera a propósito. La guía 
 disco y se construyen en memoria (§4). Este archivo empezó como documento de diseño; lo que sigue
 describe el código actual, no un plan.
 
-**Base y números de línea.** Paper `5184e9c0` (Folia `ver/26.3.x`, Minecraft 26.3). Las rutas con
+**Base y números de línea.** Paper `98df9e02` (Folia `ver/26.3.x`, Minecraft 26.3). Las rutas con
 número de línea se refieren a los árboles generados tras `applyAllPatches` sobre esa base:
 `folia-server/src/minecraft/java/` (vanilla parcheado), `paper-server/src/main/java/` (Paper) y
 `folia-server/src/main/java/io/github/adrielorihuela/legacyfolia/` (abreviado `.../legacyfolia/`).
