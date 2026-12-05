@@ -204,8 +204,8 @@ fuente de todo lo que lee el servidor.
 
 ## 4. Punto exacto de reanudación
 
-Al escribir esto (2026-11-19), `main` es la única rama, con los commits de `rc.3` **sin subir** a
-origin y sin tag (`git log origin/main..main`; `v1.0.0-rc.2` ya está publicada). Todo lo que había
+Al escribir esto (2026-12-05), `main` es la única rama y está subida a origin; `v1.0.0-rc.3` es la última
+prerelease publicada. Después de ella entró el merge de upstream en `4e39ccd` (§7), sin release nueva. Todo lo que había
 que hacer antes de `v1.0.0` está hecho: la fase de enganche (`v0.15.0`), el daño de las armas y su
 tooltip (`v0.16.0`, `v0.17.0`), la locator bar (`v0.18.0`), el PvP 1.8 idéntico (`v0.19.0`), la
 actualización de upstream a Paper `5184e9c0` (§7), `rc.1`, `rc.2` y, tras ella, los cambios de `rc.3`
