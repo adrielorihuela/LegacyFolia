@@ -150,6 +150,11 @@ The rest of 1.8's knockback, all under `legacy-knockback`:
 Only the base knockback of a hit takes the 1.8 formula; every other push in the game (a warden's
 sonic boom, a wind charge, a mace) keeps its own.
 
+**What a client measures.** A standing sword hit arrives as 0.4 horizontal and 0.361 vertical
+(0.4 upward, from a vertical speed of -0.078, halved); a client tick later it reads 0.218 / 0.275
+from the ground friction and gravity. A sprint hit arrives as 0.9 / 0.461. A figure of about 0.22 or
+0.49 means the velocity was read one tick late, not a different push.
+
 **The restore.** After a player hit by a player is sent their velocity, CraftBukkit 1.8.8 put their
 pre-hit motion back on the server, so the client moves and the server's copy does not. Paper does the
 same; `restore-velocity-after-knockback = false` turns it off (only while `legacy-knockback` is on).
@@ -269,8 +274,9 @@ resyncs. A creative slot is the exception: the server sends it back once, with t
 
 Not rewritten: recipe-book ingredients shown by item type (the client builds those itself), items
 named in a villager's price, and items in chat hover text. A 1.8 client through ViaVersion receives
-the same component, which ViaVersion translates to the 1.8 attribute tag; that has not been tried
-with a real 1.8 client.
+the same component, which ViaVersion translates to the 1.8 attribute tag. A 1.8 client (ViaFabricPlus)
+draws that modifier alone, as 1.8's own tooltip did: `7` on a diamond sword, one less than a 26.3
+client shows, for the same hit of 8 (`TESTING.md`, "Tooltip (3d)").
 
 ### Sprint knockback — changed in how it is applied
 

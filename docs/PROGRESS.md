@@ -199,6 +199,15 @@ fuente de todo lo que lee el servidor.
 - **`rebuildAllServerPatches` hace stage de todo.** Para mantener un commit por cambio, usar
   `git commit --only <ruta>`.
 - **Defaults que no son números.** Ver `SETTINGS-MAP.md` §7.
+- **Numeración de parches tras el merge de `4e39ccd`.** Upstream quitó tres parches de Folia, así que los
+  nuestros empiezan en 0015 con un hueco (0012 a 0014). `rebuildAllServerPatches` los renumera todos (y los
+  de Paper) y deja obsoletas las referencias por número en los docs. Para añadir un parche sin renumerar:
+  rebuild, quedarse solo con el archivo nuevo (renombrado al siguiente número libre) y restaurar el resto
+  con `git checkout`. Así entró 0063.
+- **Keepalive de clientes 1.8 (2026-12-06).** Paper #13712 descarta los keepalive pendientes al pasar de
+  configuración a juego; ViaBackwards cierra la configuración por un cliente 1.8, y su respuesta tardía
+  acababa en kick («without matching challenge») en algún primer login. Arreglado en el parche 0063
+  (`network/LateKeepAlive`), solo con el combate activado.
 - **Cortes por límite de uso.** Dos agentes murieron a medias; el trabajo se recuperó porque estaba
   en archivos del árbol trackeado. Por eso hay que commitear pronto y a menudo.
 
@@ -212,6 +221,11 @@ actualización de upstream a Paper `5184e9c0` (§7), `rc.1`, `rc.2` y, tras ella
 (§2), las pruebas con clientes reales y la documentación entera revisada otra vez contra el código.
 
 `v1.0.0-rc.3` está publicada (§2). **Lo siguiente es `v1.0.0`, y solo cuando el usuario lo confirme** (§5).
+
+2026-12-06: los hallazgos de las pruebas en vivo de ClaudeCraft están resueltos (`TESTING.md`, «Re-run
+(2026-12-06)»): el kick por keepalive de clientes 1.8 era nuestro y está arreglado (parche 0063, 7 de 7
+logins dentro); el knockback de 0,40 es correcto y los cuatro FAIL de `real.mjs` eran del arnés, ya
+corregido en ClaudeCraft. Tests propios en verde tras el cambio.
 
 Resultados de `rc.3` (el detalle y cómo ejecutarlos, en `docs/TESTING.md`):
 - **Tests propios:** 352 en `LegacyFoliaTestSuite`, en 44 archivos de resultados, sin fallos ni omitidos (`./gradlew :folia-server:test`
@@ -247,7 +261,8 @@ vuelve a llegar a `Done (` y añade las dos claves nuevas a los TOML existentes.
 1. **Release `v1.0.0` cuando el usuario lo confirme**, con el jar paperclip adjunto. Lo único que las pruebas de `rc.3` no cubren: el prompt del EULA en una
    TTY de Linux, una persona mirando la locator bar y cómo se siente el combate comparado con un servidor 1.8 real (los clientes
    automáticos miden paquetes y estado, no sensaciones). ViaVersion 5.11.0 da un error al arrancar
-   porque no soporta 26.3 (§7); para clientes 1.8 hace falta 5.12.1 o posterior.
+   porque no soporta 26.3 (§7); para clientes 1.8 hace falta 5.12.1 o posterior. El jar con el parche 0063
+   aún no se ha publicado: entra en la próxima release.
 
 ### Hecho (de lo que había en esta lista)
 

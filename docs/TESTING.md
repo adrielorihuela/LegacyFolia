@@ -421,10 +421,10 @@ the Notch apple and the 26.3 tooltips. The 1.8 differences are real and come fro
 
 ### Findings (no LegacyFolia bug found)
 
-- ViaVersion/ViaRewind, not ours: the very first 1.8 login after a server start was once kicked a second
-  after joining ("Disconnecting Alice for sending keepalive response (9160442) without matching challenge!",
-  in `testing/.cache/harness/real-both18.server.log`). It did not come back in any later 1.8 login, and the
-  harness rejoins if it happens, so no result above depends on it.
+- The very first 1.8 login after a server start was once kicked a second after joining ("Disconnecting
+  Alice for sending keepalive response (9160442) without matching challenge!"). Put down to ViaVersion here;
+  it was ours to fix, see "Re-run (2026-12-06)" below. The harness rejoins if it happens, so no result above
+  depends on it.
 - The server console prints `oshi`/`jna` errors at start-up on this Windows machine ("Unable to locate English
   counter names in registry Perflib 009"); they are the only errors in any run.
 - Console commands that read blocks throw on Folia (`/execute if block` from the console:
@@ -435,6 +435,30 @@ the Notch apple and the 26.3 tooltips. The 1.8 differences are real and come fro
 - The 1.8 knockback and walking failures of the first 1.8 runs came from the void below y 0 described above,
   not from the fork: with combat on and off, a 1.8 victim saw the knockback of 12 of 12 hits once the surface
   was at y 100.
+
+### Re-run (2026-12-06, after the upstream merge at `4e39ccd`)
+
+ClaudeCraft's live tests of 2026-12-05 reported a keepalive kick of 1.8 clients and four `real.mjs` failures.
+
+- **Keepalive kick, fixed (patch 0063).** Paper #13712 drops the keepalive challenges still pending when
+  the configuration listener hands over to the play listener, and kicks a reply that matches none.
+  ViaBackwards answers the end of configuration for a pre-1.20.2 client itself, so a 1.8 client's answer to
+  a configuration keepalive can reach the play listener. With combat on, one reply to each challenge
+  pending at the hand-off is now ignored (`network/LateKeepAlive`); with `combat.enabled = false` Paper's
+  rule stands. Seven fresh 1.8 logins (ViaFabricPlus 5.1.4, ViaVersion and ViaBackwards 5.12.4-SNAPSHOT,
+  ViaRewind 4.2.0): the old jar kicked the first one (two late replies); the fixed jar kicked none and
+  logged one forgiven reply, again on the first login.
+- **Knockback 0.40, not 0.22.** 0.4 / 0.361 is the velocity sent for a standing hit, as in the table above;
+  0.218 / 0.275 is the next tick. The harness's sampler can read a packet one tick late (0.49 for a sprint
+  hit is 0.9 after ground friction, 0.314 for an airborne hit is 0.4 after gravity), and its `poc.mjs --via`
+  stood the 1.8 client on the y -60 flat world, where it cannot be knocked back (hence 0). Both fixed in
+  the harness; the server was right.
+- **The other real.mjs failures were expectations.** `airborne_combo_lift` asked +0.25 from a target still
+  rising at 0.19, which 1.8's cap of 0.4 cannot give; `tooltip_bob` expected 8 from a 1.8 client, which shows
+  7 (table above); `locator_far_3000` did not come back in two via18 runs.
+- **Results on the fixed jar:** `poc.mjs` native and `--via` all PASS (knockback 0.40 / 0.361 in both);
+  `real.mjs --minutes 2` native and via18 pass the four checks that had failed. Flaky on the harness side in
+  via18: `combo_8_hits` (5 of 8 once, 8 of 8 on the re-run) and the 1.8 drop in `airborne_combo_lift`.
 
 Re-run: `node ClaudeCraft/tools/client-harness/real.mjs --jar <paperclip jar> --label x [--a 1.8] [--b 1.8]
 [--baseline] [--tests t1,t2] [--minutes 15]`. Raw results of this pass are in `testing/results/real-client/`
