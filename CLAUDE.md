@@ -84,4 +84,7 @@ set both; by hand:
 - `.claude/lean-check.md`: weekly LeanFlow self-check
 - `testing/`: functional benches (`bots`, `bot18`, `client`, `load`); how to run them is in
   `docs/TESTING.md`. Folia has no `/data`, `/item`, `/loot` or `/team`.
+- SSH server (`10.10.10.1` in the SSH config, Minecraft in `~/minecraft`): to use or start it, message the
+  peer Claude Code session named **`Cortex`** (Remote Control), not `srv01-cortex`, and wait for the user to
+  confirm there; it is the Cortex production host.
 - Other docs: `docs/SETTINGS-MAP.md`, `docs/CONFIGURATION.md`, `docs/PVP-1.8.md`, `docs/PLUGIN-UPDATER.md`, `docs/UPDATING.md`, `docs/TESTING.md`
