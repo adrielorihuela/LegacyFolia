@@ -61,7 +61,7 @@ Moved from CLAUDE.md on 2026-11-06.
   (`plugins.auto-update.enabled`), runs before the plugin loader reads the directory.
 - `eula/` (interactive prompt, ENTER accepts), `world/` (`Dimensions`, `Lobby`, `NetherRoof`,
   `SpawnProtection`), `chunks/` (adaptive view distance, off by default), `network/`
-  (`ForwardingSecret`), `command/` (`/legacyfolia`, console or op level 4).
+  (`ForwardingSecret`, `LateKeepAlive`: late keepalive answers from 1.8 clients, combat on only), `command/` (`/legacyfolia`, console or op level 4).
 - Tests mirror these packages under `folia-server/src/test/java/io/github/adrielorihuela/legacyfolia/`
   (352 cases); import fixtures for each server type are in `src/test/resources/legacyfolia-import/`.
 - `testing/` (outside the server): `bots` (MCProtocolLib bots, one result per item of

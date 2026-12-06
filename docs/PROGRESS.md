@@ -546,6 +546,7 @@ LegacyFolia mantiene el modelo de hilos por regiones de Folia sin tocarlo; los p
 - **API:** `getAllowNether/End` responden desde `[dimensions]` (paper 0008); el secreto de Velocity
   sale de `config/forwarding.secret` (paper 0009); `canSee` por id de entidad (paper 0010); con el
   combate 1.8 encendido, `Player.canCriticalAttack` de NMS, que Paper hizo público para su API,
-  sigue la regla de 1.8; el tooltip de las armas solo cambia en lo que se envía al cliente. Comando
+  sigue la regla de 1.8, y se ignora una respuesta tardía de keepalive por cada challenge pendiente al
+  pasar de configuración a juego (Paper #13712 expulsa; minecraft 0063, `network/LateKeepAlive`); el tooltip de las armas solo cambia en lo que se envía al cliente. Comando
   propio `/legacyfolia` (paper 0014).
 

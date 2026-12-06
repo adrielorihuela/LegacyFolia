@@ -419,7 +419,7 @@ there is none, sprint knockback 0.7 / 0.4 against 0.9 / 0.461, no airborne lift,
 that does not hurt and pulls, a pearl with a cooldown, an arrow that takes the shooter's speed, Absorption IV on
 the Notch apple and the 26.3 tooltips. The 1.8 differences are real and come from the fork.
 
-### Findings (no LegacyFolia bug found)
+### Findings
 
 - The very first 1.8 login after a server start was once kicked a second after joining ("Disconnecting
   Alice for sending keepalive response (9160442) without matching challenge!"). Put down to ViaVersion here;

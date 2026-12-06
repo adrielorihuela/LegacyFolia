@@ -483,6 +483,10 @@ see:
 | Swing events | `LEFT_CLICK_AIR` / `LEFT_CLICK_BLOCK` from Paper's ray trace | `LEFT_CLICK_AIR` from 1.8's block-only trace (with `legacy-reach`) |
 | Weapon items | Modern components | Modern components stored; only the packets carry 1.8's figure |
 | `Player.canCriticalAttack()` (Paper API) | 26.3's rule | 1.8's rule (with `legacy-criticals`) |
+| Late keepalive answer after configuration (Paper #13712) | Kicked: "keepalive response without matching challenge" | One late answer per challenge pending at the hand-off is ignored, so 1.8 clients through ViaBackwards are not kicked on join (minecraft 0063) |
+
+With `enabled = false` the keepalive tolerance is off too: Paper's rule applies and a 1.8 client
+through ViaBackwards can be kicked on its first login again.
 
 Paper and Spigot settings that keep working (all in `gameplay.toml`):
 `gameplay.mobs.disable-player-crits`, `gameplay.players.disable-sprint-interruption-on-attack`,
