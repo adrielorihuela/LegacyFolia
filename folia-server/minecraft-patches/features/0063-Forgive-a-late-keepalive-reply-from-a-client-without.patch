@@ -1,0 +1,39 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: AdrielOrihuela <adriel.orihuela.m@gmail.com>
+Date: Sun, 6 Dec 2026 10:40:03 -0500
+Subject: [PATCH] Forgive a late keepalive reply from a client without a
+ configuration phase
+
+
+diff --git a/io/papermc/paper/util/KeepAlive.java b/io/papermc/paper/util/KeepAlive.java
+index 66d6af2833d76af28fbeb2ce70c194a559572460..eb2ac83a27570dd6b66cd99a214ca9f6239f238e 100644
+--- a/io/papermc/paper/util/KeepAlive.java
++++ b/io/papermc/paper/util/KeepAlive.java
+@@ -11,6 +11,7 @@ public class KeepAlive {
+     public static final record PendingKeepAlive(long txTimeNS, long challengeId) {}
+ 
+     public final ca.spottedleaf.concurrentutil.collection.MultiThreadedQueue<PendingKeepAlive> pendingKeepAlives = new ca.spottedleaf.concurrentutil.collection.MultiThreadedQueue<>();
++    public final java.util.Set<Long> handedOffChallenges = java.util.concurrent.ConcurrentHashMap.newKeySet(); // LegacyFolia - late replies from clients without a configuration phase
+ 
+     public final PingCalculator pingCalculator1m = new PingCalculator(java.util.concurrent.TimeUnit.MINUTES.toNanos(1L));
+     public final PingCalculator pingCalculator5s = new PingCalculator(java.util.concurrent.TimeUnit.SECONDS.toNanos(5L));
+@@ -20,6 +21,7 @@ public class KeepAlive {
+         copy.lastKeepAliveTx = this.lastKeepAliveTx;
+         copy.pingCalculator1m.copyFrom(this.pingCalculator1m);
+         copy.pingCalculator5s.copyFrom(this.pingCalculator5s);
++        io.github.adrielorihuela.legacyfolia.network.LateKeepAlive.carry(this, copy); // LegacyFolia - late replies from clients without a configuration phase
+         return copy;
+     }
+ 
+diff --git a/net/minecraft/server/network/ServerCommonPacketListenerImpl.java b/net/minecraft/server/network/ServerCommonPacketListenerImpl.java
+index 010180899d69d0457dcc9feee4f1c062c5354995..dcbb520965a148c71def987d94073f829c66e04c 100644
+--- a/net/minecraft/server/network/ServerCommonPacketListenerImpl.java
++++ b/net/minecraft/server/network/ServerCommonPacketListenerImpl.java
+@@ -127,6 +127,7 @@ public abstract class ServerCommonPacketListenerImpl implements ServerCommonPack
+             }
+         }
+ 
++        if (io.github.adrielorihuela.legacyfolia.network.LateKeepAlive.forgive(this.keepAlive, packet.getId(), this.playerProfile().name())) return; // LegacyFolia - late replies from clients without a configuration phase
+         LOGGER.info("Disconnecting {} for sending keepalive response ({}) without matching challenge!", this.playerProfile().name(), packet.getId());
+         this.disconnectAsync(TIMEOUT_DISCONNECTION_MESSAGE, io.papermc.paper.connection.DisconnectionReason.TIMEOUT);
+         // Paper end - improve keepalives
